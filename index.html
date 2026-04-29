@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Boutique Empire</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ===== LOADER ===== -->
+<div id="loader" class="loader-screen">
+  <div class="loader-bg"></div>
+  <div class="loader-content">
+    <div class="loader-logo">
+      <div class="logo-icon">
+        <span class="hanger-anim">👗</span>
+      </div>
+      <h1 class="loader-title">BOUTIQUE<br><span>EMPIRE</span></h1>
+      <p class="loader-sub">Business Simulation Edition</p>
+    </div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+      <p class="loader-status" id="loaderStatus">Stitching your empire...</p>
+    </div>
+    <div class="loader-runway">
+      <div class="runway-line"></div>
+      <div class="runway-model" id="runwayModel">✦</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div id="app" class="app hidden">
+
+  <!-- HEADER -->
+  <header class="game-header">
+    <div class="header-left">
+      <span class="header-logo">👗 BOUTIQUE EMPIRE</span>
+    </div>
+    <div class="header-center">
+      <div class="stage-indicators" id="stageIndicators"></div>
+    </div>
+    <div class="header-right">
+      <div class="hud-stat"><span>💰</span><span id="hudMoney">₹50,000</span></div>
+      <div class="hud-stat"><span>⭐</span><span id="hudRep">0</span></div>
+      <button class="icon-btn" id="muteBtn" title="Mute/Unmute">🔊</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle Theme">🌙</button>
+      <button class="icon-btn" id="guideBtn" title="How to Play">📘</button>
+    </div>
+  </header>
+
+  <!-- STAGE CONTAINER -->
+  <main class="stage-container" id="stageContainer">
+    <!-- Stages injected by JS -->
+  </main>
+
+  <!-- NOTIFICATION TOAST -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- EVENT POPUP -->
+  <div class="event-overlay hidden" id="eventOverlay">
+    <div class="event-card">
+      <div class="event-icon" id="eventIcon">⚡</div>
+      <h2 id="eventTitle">Random Event!</h2>
+      <p id="eventDesc"></p>
+      <div id="eventEffect" class="event-effect"></div>
+      <button class="btn-primary" onclick="closeEvent()">Continue</button>
+    </div>
+  </div>
+
+  <!-- GUIDE MODAL -->
+  <div class="modal-overlay hidden" id="guideModal">
+    <div class="modal-card guide-modal">
+      <button class="modal-close" onclick="closeGuide()">✕</button>
+      <h2>📘 How to Play</h2>
+      <div class="guide-stages">
+        <div class="guide-item"><span class="guide-num">1</span><div><b>Brand Foundation</b> – Name your brand, choose target audience & pricing tier. You start with ₹50,000.</div></div>
+        <div class="guide-item"><span class="guide-num">2</span><div><b>Market Research</b> – Study trends, predict what will be hot next season. Better predictions = better sales later.</div></div>
+        <div class="guide-item"><span class="guide-num">3</span><div><b>Collection Design</b> – Build outfits using drag-and-drop. Each design has Style, Cost, Trend Match & Comfort stats.</div></div>
+        <div class="guide-item"><span class="guide-num">4</span><div><b>Supply Chain</b> – Choose manufacturers & fabric sources. Cheaper options risk delays & defects.</div></div>
+        <div class="guide-item"><span class="guide-num">5</span><div><b>Store Setup</b> – Design your boutique layout & theme. Better store = higher conversion rate.</div></div>
+        <div class="guide-item"><span class="guide-num">6</span><div><b>Pricing Strategy</b> – Set prices for each item. Balance demand vs. profit margins wisely.</div></div>
+        <div class="guide-item"><span class="guide-num">7</span><div><b>Marketing</b> – Run ads, hire influencers, post viral reels. Time your posts for max engagement.</div></div>
+        <div class="guide-item"><span class="guide-num">8</span><div><b>Customer Simulation</b> – AI customers browse & buy. Handle reviews & returns carefully.</div></div>
+        <div class="guide-item"><span class="guide-num">9</span><div><b>Finance Dashboard</b> – Track revenue, P&L and inventory. Avoid bankruptcy!</div></div>
+        <div class="guide-item"><span class="guide-num">10</span><div><b>Fashion Week</b> – Final runway event! Judges score your brand on Profit, Popularity & Creativity.</div></div>
+      </div>
+      <button class="btn-primary" onclick="closeGuide()">Let's Build an Empire!</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
